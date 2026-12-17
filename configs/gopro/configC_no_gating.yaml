@@ -1,0 +1,12 @@
+# Config C without gating on GoPro (same model section as configs/configC_no_gating.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: configC_no_gating
+
+model:
+  neighbours:
+    mode: semantic
+    top_k: 2
+  use_warping: true
+  use_gating: false

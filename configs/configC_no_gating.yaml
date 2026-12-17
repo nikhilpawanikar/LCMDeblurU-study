@@ -1,0 +1,8 @@
+# Config C without confidence gating.
+base: configC.yaml
+
+experiment:
+  name: configC_no_gating
+
+model:
+  use_gating: false

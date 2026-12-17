@@ -1,0 +1,12 @@
+# Config C on GoPro (same model section as configs/configC.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: configC
+
+model:
+  neighbours:
+    mode: semantic
+    top_k: 2
+  use_warping: true
+  use_gating: true

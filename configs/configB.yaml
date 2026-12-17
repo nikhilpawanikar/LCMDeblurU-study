@@ -1,0 +1,12 @@
+# Config B: adjacent neighbours (t-1, t+1) + flow warping + confidence gating.
+base: defaults.yaml
+
+experiment:
+  name: configB
+
+model:
+  neighbours:
+    mode: adjacent
+    top_k: 2          # t-1 and t+1
+  use_warping: true
+  use_gating: true

@@ -1,0 +1,12 @@
+# Adjacent-frames control on GoPro (same model section as configs/adjacent_control.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: adjacent_control
+
+model:
+  neighbours:
+    mode: adjacent
+    top_k: 2
+  use_warping: false
+  use_gating: false

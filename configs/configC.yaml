@@ -1,0 +1,12 @@
+# Config C: semantic neighbours + flow warping + confidence gating.
+base: defaults.yaml
+
+experiment:
+  name: configC
+
+model:
+  neighbours:
+    mode: semantic
+    top_k: 2
+  use_warping: true
+  use_gating: true

@@ -1,0 +1,12 @@
+# Baseline on GoPro (same model section as configs/baseline.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: baseline
+
+model:
+  neighbours:
+    mode: none
+    top_k: 0
+  use_warping: false
+  use_gating: false

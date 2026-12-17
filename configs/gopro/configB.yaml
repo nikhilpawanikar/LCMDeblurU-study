@@ -1,0 +1,12 @@
+# Config B on GoPro (same model section as configs/configB.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: configB
+
+model:
+  neighbours:
+    mode: adjacent
+    top_k: 2
+  use_warping: true
+  use_gating: true

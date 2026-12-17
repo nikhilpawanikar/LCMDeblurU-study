@@ -1,0 +1,12 @@
+# Config A on GoPro (same model section as configs/configA.yaml).
+base: defaults_gopro.yaml
+
+experiment:
+  name: configA
+
+model:
+  neighbours:
+    mode: semantic
+    top_k: 2
+  use_warping: false
+  use_gating: false

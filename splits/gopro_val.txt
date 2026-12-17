@@ -1,0 +1,4 @@
+# GoPro validation sequences (175 frames): random.Random(2024).shuffle() on the sorted
+# 22 official training sequences, first 2 (the same rule as the DVD validation split).
+GOPR0372_07_01
+GOPR0384_11_04

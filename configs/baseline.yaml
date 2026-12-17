@@ -1,0 +1,12 @@
+# Baseline: single frame, no neighbours (3 input channels).
+base: defaults.yaml
+
+experiment:
+  name: baseline
+
+model:
+  neighbours:
+    mode: none
+    top_k: 0
+  use_warping: false
+  use_gating: false

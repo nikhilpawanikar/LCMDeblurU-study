@@ -1,0 +1,143 @@
+# Shared defaults. Every experiment config inherits from this file with `base:`
+# and may only set keys defined here. data, preprocess, training, loss and
+# evaluation are the same for all configurations; only `experiment` and `model` differ.
+
+experiment:
+  name: "TODO: set in each experiment config"
+  notes: ""
+
+protocol_version: "1.0"
+
+# Outside the repo; "~" and $VARS are expanded.
+paths:
+  data_root: ~/data
+  dvd_root: ~/data/DVD/DeepVideoDeblurring_Dataset/quantitative_datasets
+  lmdb_root: ~/lmdb
+  dvd_frames_lmdb: ~/lmdb/dvd_frames_raw_v1.lmdb   # raw uint8 frames (scripts/run_frame_lmdb.py)
+  checkpoints_root: ~/checkpoints
+  outputs_root: ~/outputs
+
+data:
+  dataset: dvd
+  blurry_subdir: input
+  sharp_subdir: GT
+  splits:
+    train: splits/dvd_train.txt            # 57 videos, 5,390 frames
+    val: splits/dvd_val.txt                # 4 videos, 318 frames
+    test: splits/dvd_test.txt              # official 10 videos, 1,000 frames
+    train_full: splits/dvd_train_full.txt  # train + val
+  expected_videos:
+    train: 57
+    val: 4
+    test: 10
+    train_full: 61
+  expected_frames:
+    train: 5390
+    val: 318
+    test: 1000
+    train_full: 5708
+  final_train_split: train   # train on 57 videos, keep the best-validation checkpoint
+  train_sampling: frame      # one sample per training frame per epoch
+  frame_source: lmdb         # lmdb | files (same pixels)
+
+preprocess:
+  resize: null               # null = native resolution
+  resize_interpolation: inter_area
+  clip:
+    model: ViT-B-32
+    pretrained: laion2b_s34b_b79k
+    embed_dim: 512
+    normalize: true
+    # full_frame_pad: pad to a square, then resize to 224 (whole frame)
+    # centre_crop: open_clip's standard transform
+    image_mode: full_frame_pad
+  flow:
+    model: raft_small        # torchvision RAFT-Small
+    direction: ref_to_neighbour
+    confidence_grid: reference
+    # exp(-E / (|F_fwd| + |F_bwd| + 1e-6)), E = forward-backward error
+    confidence_formula: fb_magnitude_normalised
+    input_range: [-1, 1]
+
+training:
+  epochs: 30
+  batch_size: 4
+  optimizer:
+    name: adam
+    lr: 3.0e-4
+    betas: [0.9, 0.999]
+    weight_decay: 0.0
+  scheduler:
+    name: step
+    step_size: 8
+    gamma: 0.5
+  crop_size: 256
+  # One random flip/rotation per sample, applied to all inputs and the target
+  # after warping and cropping. Training only.
+  augment:
+    hflip: true
+    vflip: true
+    rot90: true
+  amp: false
+  clamp_output_in_loss: false   # clamp to [0, 1] only when saving and scoring
+  val_mode: full_frame          # validate on whole frames, like the test
+  num_workers: 4
+  checkpoint_every_epochs: 1
+  validate_every_epochs: 1
+  keep_every_epoch: true
+  resume: true
+
+seed: 42
+final_seeds: [42, 123, 2024]
+deterministic: false   # training only; evaluation is always deterministic
+
+model:
+  name: simple_unet
+  base_channels: 64
+  down_levels: 1
+  output: residual     # output = blurry reference + network
+  neighbours:
+    mode: none          # none | adjacent | semantic
+    top_k: 0            # input channels = 3 * (1 + top_k)
+    radius: 10          # search radius for semantic selection
+    exclude_reference: true
+    missing_fill: reflection   # neighbour slots past a video's ends
+  use_warping: false
+  warp_before_crop: true
+  use_gating: false
+
+loss:
+  name: l1
+
+evaluation:
+  metrics: [psnr, ssim]
+  color_space: rgb
+  bit_depth: 8
+  border_crop: 0
+  # Scored on the saved image: clamp to [0, 1], x255, round to uint8, per frame,
+  # then the mean over all frames of the split.
+  psnr_impl:
+    name: own_numpy
+    to_uint8: round
+  ssim_impl:
+    name: skimage.metrics.structural_similarity
+    gaussian_weights: true
+    sigma: 1.5
+    use_sample_covariance: false
+    data_range: 255
+    channel_axis: 2
+  extra_metrics: [lpips]
+  lpips_impl:
+    name: lpips
+    net: alex
+    version: "0.1"
+  scoring_processes: 4
+  checkpoint_selection: best_val_psnr
+  per_frame_csv: true
+  identity_row: true    # blurry input vs GT
+
+wandb:
+  project: LCMDeblurU
+  entity: null
+  mode: online
+  log_images: false

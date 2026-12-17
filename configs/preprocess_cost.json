@@ -1,0 +1,21 @@
+{
+ "_about": "Preprocessing GFLOPs per output frame at 1280x720 (1 multiply-add = 2 FLOPs), added to the U-Net in scripts/summarise_test.py --extra-cost. CLIP ViT-B-32: 8.8 per frame. RAFT-Small: 373 per call, two neighbours per frame; with gating both directions are needed (4 calls), without gating 2 calls.",
+ "baseline": {
+  "gflops": 0.0
+ },
+ "adjacent_control": {
+  "gflops": 0.0
+ },
+ "configA": {
+  "gflops": 8.8
+ },
+ "configB": {
+  "gflops": 1492.0
+ },
+ "configC": {
+  "gflops": 1500.8
+ },
+ "configC_no_gating": {
+  "gflops": 754.8
+ }
+}

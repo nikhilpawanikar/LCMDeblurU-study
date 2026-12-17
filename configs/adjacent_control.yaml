@@ -1,0 +1,13 @@
+# Adjacent-frames control: t-1 and t+1 concatenated with the reference,
+# no warping, no gating.
+base: defaults.yaml
+
+experiment:
+  name: adjacent_control
+
+model:
+  neighbours:
+    mode: adjacent
+    top_k: 2          # t-1 and t+1 (reflection at the start and end of a video)
+  use_warping: false
+  use_gating: false

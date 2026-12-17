@@ -1,0 +1,33 @@
+# GoPro (Nah et al., CVPR 2017; GOPRO_Large, "blur" frames). Only the data
+# paths and splits differ from configs/defaults.yaml.
+base: ../defaults.yaml
+
+paths:
+  # One link per sequence, made by scripts/prepare_gopro.py
+  dvd_root: ~/data/GoPro/videos
+  dvd_frames_lmdb: ~/lmdb/gopro_frames_raw_v1.lmdb
+  checkpoints_root: ~/checkpoints/gopro
+  outputs_root: ~/outputs/gopro
+
+data:
+  dataset: gopro
+  blurry_subdir: blur
+  sharp_subdir: sharp
+  splits:
+    train: splits/gopro_train.txt          # 20 sequences, 1,928 frames
+    val: splits/gopro_val.txt              # 2 sequences, 175 frames
+    test: splits/gopro_test.txt            # official 11 sequences, 1,111 frames
+    train_full: splits/gopro_train_full.txt  # 22 sequences, 2,103 frames
+  expected_videos:
+    train: 20
+    val: 2
+    test: 11
+    train_full: 22
+  expected_frames:
+    train: 1928
+    val: 175
+    test: 1111
+    train_full: 2103
+
+experiment:
+  name: "TODO: set in each GoPro experiment config"
