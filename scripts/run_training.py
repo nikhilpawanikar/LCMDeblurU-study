@@ -149,8 +149,8 @@ def main(argv=None, python: str = sys.executable) -> int:
                   "this launch would train it twice", file=sys.stderr)
         return 1
     if a.device == "auto" and not smoke and not gpu:
-        print("ERROR: no CUDA GPU found. Real training runs on the GPU: switch to a "
-              "RTX PRO 6000 first (or pass --device cpu on purpose).", file=sys.stderr)
+        print("ERROR: no CUDA GPU found. Training needs a GPU "
+              "(or pass --device cpu on purpose).", file=sys.stderr)
         return 1
     ignore_hangup()
     train_args = [*[x for o in a.overrides for x in ("--set", o)], "--set", f"training.num_workers={w}",

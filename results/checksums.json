@@ -195,7 +195,7 @@
  "dvd/summary/per_frame_seed_mean.csv": "340b0bc210d95c9d9efb1fef1917d98ea8fc73659cf992b078a2d2b80c50c0f0",
  "dvd/summary/per_video.csv": "082c858db4f24dcd4f7c23173e0e7334294b8c0ec38b8d2368543f33758f9e7a",
  "dvd/summary/results_table.csv": "7d55ebcabc752c19c5e08ad8cf5723b13fd4e9a87ae7b895ead12698cbad6f1d",
- "dvd/summary/results_table.md": "9939363fdd5de0b05e26a06b6b111f0c22422bcb6bdd69d3d07ccffe2aa3bc56",
+ "dvd/summary/results_table.md": "4ef3f9e3b322fa4fe06a8a2a325bffccb01c96006c3bf51aa94e821427c88dae",
  "gopro/adjacent_control/seed42/history.csv": "24603b95836f4e039d5164762cdcfe1a20886d9c7019d8208e820c6ecaf25c6c",
  "gopro/adjacent_control/seed42/per_frame.csv": "834c25cd7e43bc88467fae85b1911c7f8ac05f2853e005cbd39639ac68273a92",
  "gopro/adjacent_control/seed42/per_video.csv": "f69ad93f43e7d79bd85815678649d2bac8f5a1f199aafc827996ce1cff63a9c6",
@@ -253,7 +253,7 @@
  "gopro/summary/per_frame_seed_mean.csv": "45b81aa7343d52ea6e47956323620f6843604fd1b6a33b4eae41075c89ef5bf3",
  "gopro/summary/per_video.csv": "221b4209b69ea5876c6ee6a3f6edda0cf57ba19f774c9a12bcc938d2bbfb3495",
  "gopro/summary/results_table.csv": "f13d56d0af36c65d58087d02ffa3505b09b4451b254afec64a29155b714edf67",
- "gopro/summary/results_table.md": "dd8f067ccde7643dad19283323e20da56e80a8f3c6c01b5573bce7cdd2675f1f",
+ "gopro/summary/results_table.md": "ba03aa1b421343b8deb9c1dfec802337f1fbc7f32f46da44445361e80ad7192a",
  "gopro_zeroshot/adjacent_control/seed123/per_frame.csv": "e4ac8e0d80aea475c2d3959019ecf0f6bf5049aa33e6e4916d6d3415c281a373",
  "gopro_zeroshot/adjacent_control/seed123/per_video.csv": "953aa653d2f78642e8c52ff8dd23c876783965972e32c0471cae8ef2539c17b7",
  "gopro_zeroshot/adjacent_control/seed2024/per_frame.csv": "67e1d194083c44821e40d2a43708fd66c212c482ad37033e878f3e07d426c4b2",
@@ -294,5 +294,5 @@
  "gopro_zeroshot/summary/per_frame_seed_mean.csv": "94aa01e1ac7ce7910e2f8fb0416c2a23f7f2b8c280f719e4ce91e2d1b59ad376",
  "gopro_zeroshot/summary/per_video.csv": "e458df603d445899a7b771060e86c00515cb15f3d75b06e41446f1fd2fc615e2",
  "gopro_zeroshot/summary/results_table.csv": "e402471432929a759ec9e91249e1b5a4119f118282c2bcf4cdfdd9ec6aee7291",
- "gopro_zeroshot/summary/results_table.md": "7bbe379cf717e0a0ab93535e98162de6555764ff26ebc127e956c70b3b7a06ba"
+ "gopro_zeroshot/summary/results_table.md": "51829119eb5cab4f61d66a73e6a513e9f70a4bcfa9e38e1423ed1d5459114fcb"
 }

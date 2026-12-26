@@ -72,7 +72,3 @@ see `external/` for the wrappers.
 ## Licence
 
 MIT, see `LICENSE`.
-
-## Licence
-
-MIT, see `LICENSE`.

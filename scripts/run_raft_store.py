@@ -86,7 +86,7 @@ def main(argv=None, python: str = sys.executable) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", required=True, choices=["measure", "full"])
     ap.add_argument("--device", default="auto")
-    ap.add_argument("--credits-per-hour", type=float, default=0.79, help="for the time estimate (L4: 0.79)")
+    ap.add_argument("--credits-per-hour", type=float, default=0.79, help="for the time estimate")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--skip-tests", action="store_true", help=argparse.SUPPRESS)   # test suite only
     ap.add_argument("--skip-clip", action="store_true", help=argparse.SUPPRESS)    # test suite only

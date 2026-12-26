@@ -1,4 +1,4 @@
-# DVD test results (Evaluation Protocol v1.0)
+# Results on the GoPro test set (trained on DVD, zero-shot)
 
 | Method | seeds | PSNR (dB) | SSIM | LPIPS (lower is better) | Params | GFLOPs per 1280x720 frame | U-Net ms/frame | U-Net FPS |
 |---|---|---|---|---|---|---|---|---|

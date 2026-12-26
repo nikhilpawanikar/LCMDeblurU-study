@@ -165,7 +165,7 @@ def _pm(st: dict, digits: int) -> str:
 
 def markdown(data: dict, t: dict) -> str:
     split = data["split"]
-    L = [f"# DVD {split} results (Evaluation Protocol v{data['protocol_version']})", ""]
+    L = [f"# Results on the {split} split", ""]
     if data["frame_limit"]:
         L += [f"**SMOKE TEST: only {data['frame_limit']} frames. Not a result.**", ""]
     if data["missing"]:
